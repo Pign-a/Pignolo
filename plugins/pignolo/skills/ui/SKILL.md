@@ -33,9 +33,9 @@ Three options, in separate HTML files, only for big pieces: the identity, full s
 
 In a React project with Radix, build interface pieces from `kit/` (its README says how to adopt one); each piece has its pattern card in `references/patterns/`, and `design.md` tokens always win over a card's measures. In any other stack (Astro, Flutter, native, Vue), read `references/stacks.md` and build with the stack's own primitives, never by pasting React.
 
-## Always: concentric corners
+## Always: reasons and corners
 
-Every rounded element nested in another rounded element takes `inner radius = outer radius - (padding + border)`, with a 2px floor, in every piece and every stack. Mismatched corners are the most common reason a piece looks slightly wrong. Formula, edge cases and how to write it in CSS: `references/concentric-radius.md`.
+Every element serves a named user task, its pattern comes from the data shape, and a pattern approved for one screen is not copied to others: `references/element-purpose.md`. Nested rounded elements use concentric radii: `references/concentric-radius.md`.
 
 ## 6. The navigator
 

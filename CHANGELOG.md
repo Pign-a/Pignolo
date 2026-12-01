@@ -3,6 +3,7 @@
 ## 1.2.1 — 2026-12-01
 
 - **Radios concéntricos en `ui`.** Regla siempre activa: un elemento redondeado dentro de otro lleva `radio interior = radio exterior - (padding + borde)`, con piso de 2px; si la distancia llega al doble del radio exterior, el interior usa su propio token, y entre la mitad y el doble no baja de la mitad del radio exterior (criterio tomado de `ak-frame` de `@ariakit/tailwind`). Se escribe con `calc()` sobre los tokens. Detalle en `skills/ui/references/concentric-radius.md`; ítem nuevo en `kit/CHECKLIST.md`. Los componentes del kit **no se revisaron** todavía contra la regla, y `ui-audit` la trata como hallazgo de criterio, sin medida automática.
+- **Cada elemento con una razón.** Regla siempre activa en `ui` (`skills/ui/references/element-purpose.md`): una acción principal por pantalla; el patrón se elige por la forma de los datos y la tarea (tabla, lista, tarjetas, formulario, gráfico; bento solo en vistas generales heterogéneas); un patrón aprobado para una pantalla no se copia a otras salvo que la tarea se repita; nada de párrafos que expliquen la pantalla; la tarea visible sin scroll; sin decoración que no informe. Al cerrar, el agente lista cada elemento con la tarea que sirve y lo que dejó fuera. Las razones citan NN/g y Baymard de memoria, sin verificar en esta sesión. **No se midió**: el flujo de pantallas más pesado, pausado en la 1.1.0, no superó a no usar plugin, y esta regla es más corta y apunta a los vicios concretos que reportó el autor.
 
 ## 1.2.0 — 2026-11-17
 
