@@ -35,7 +35,7 @@ In a React project with Radix, build interface pieces from `kit/` (its README sa
 
 ## Always: reasons and corners
 
-Every element serves a named user task, its pattern comes from the data shape, and a pattern approved for one screen is not copied to others: `references/element-purpose.md`. Nested rounded elements use concentric radii: `references/concentric-radius.md`. Avoid the 18 tells of a generic, AI-made interface: `references/generic-tells.md`.
+Before a screen, sketch its flow (entry, job, happy path, errors, exit, landing) and decide the action and text hierarchy and each container (page, modal, drawer, sheet, popover) from `references/screen-flow.md`. Every element serves a named user task, its pattern comes from the data shape, and a pattern approved for one screen is not copied to others: `references/element-purpose.md`. Nested rounded elements use concentric radii: `references/concentric-radius.md`. Avoid the 18 tells of a generic, AI-made interface: `references/generic-tells.md`.
 
 ## 6. The navigator
 
