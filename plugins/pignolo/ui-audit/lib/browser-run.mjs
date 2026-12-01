@@ -18,10 +18,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadCatalog } from './catalog.mjs';
 import { runChecks, runReducedMotionCheck, visibleTextSelectors } from './browser-checks.mjs';
+import { collectDesign, designFindings } from './design-checks.mjs';
 import { PageLoadError } from './browser-session.mjs';
 import { checkPng } from './png.mjs';
 
-export const BROWSER_RULES = ['COLOR-03', 'STATE-04', 'NAV-01', 'LAYOUT-10', 'LAYOUT-11', 'MOTION-07'];
+export const DESIGN_RULES = ['RADIUS-01', 'ACTION-01', 'DEPTH-02', 'NAV-02', 'LAYOUT-12', 'TYPE-01'];
+export const BROWSER_RULES = ['COLOR-03', 'STATE-04', 'NAV-01', 'LAYOUT-10', 'LAYOUT-11', 'MOTION-07', ...DESIGN_RULES];
 const MAX_CROPS = 3;
 
 export async function preflight(url, { timeoutMs = 5000, fetchImpl = globalThis.fetch } = {}) {
@@ -121,6 +123,7 @@ export async function measurePage({ url, plan, open, before = null, catalog = lo
             if (session) { degraded = session; raw.push(...unverifiedAll(session, at)); return; }
             const found = [];
             for (const f of await runChecks(tab)) found.push({ ...f, measure: { ...(f.measure ?? {}), ...at } });
+            for (const f of designFindings(await tab.evaluate(collectDesign), { width })) found.push({ ...f, measure: { ...(f.measure ?? {}), ...at } });
             const visible = await visibleTextSelectors(tab);
             const left = await leftThePage(tab, url);
             if (left) { degraded = left; raw.push(...unverifiedAll(left, at)); return; }

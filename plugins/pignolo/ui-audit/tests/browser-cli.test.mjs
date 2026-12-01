@@ -100,7 +100,8 @@ test('measure: B1-B4 at every width of the plan, fingerprints without values, ex
       measure: { ratio: 2.32, required: 4.5, fontSizePx: 16, width: 1440, theme: 'light', page: '/' },
     });
     for (const id of BROWSER_RULES) assert.ok(json.entries.some((e) => e.id === id && e.measure.width === 320), `${id} at 320`);
-    assert.equal(json.entries.filter((e) => e.status === 'unverified').length, 0);
+    // B5 says why it could not judge a tiny page (no main action, little text); B1-B4 always measure.
+    assert.deepEqual(json.entries.filter((e) => e.status === 'unverified').map((e) => e.id).filter((id) => !['LAYOUT-12', 'TYPE-01'].includes(id)), []);
     assert.equal(json.cleanup.profileRemoved, true, 'the temporary profile is removed and said so');
     assert.equal(fs.existsSync(json.cleanup.profile), false);
     assert.equal(r.json.leftoverProfile, undefined);

@@ -35,6 +35,12 @@ export const LAUNCH_ARGS = [
   '--disable-extensions', '--hide-scrollbars', '--mute-audio',
 ];
 
+// Chrome refuses to start as root on Linux without --no-sandbox (containers, CI, cloud sessions).
+// The profile is temporary and the page is local, so the sandbox is dropped only in that case.
+export function launchArgs({ platform = process.platform, uid = process.getuid?.() } = {}) {
+  return platform === 'linux' && uid === 0 ? [...LAUNCH_ARGS, '--no-sandbox'] : [...LAUNCH_ARGS];
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // A closed or killed browser can hold its profile files for a while (Windows, under load): retry up to 20 s.
@@ -73,7 +79,7 @@ export async function openBrowser({ executable, startTimeoutMs = 15000, closeTim
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'pignolo-ui-browser-'));
   let child;
   try {
-    child = spawn(executable, [...LAUNCH_ARGS, `--user-data-dir=${profile}`, 'about:blank'], {
+    child = spawn(executable, [...launchArgs(), `--user-data-dir=${profile}`, 'about:blank'], {
       stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'],
       windowsHide: true,
       detached: process.platform !== 'win32',

@@ -7,12 +7,13 @@ const SPEC_5_4 = ['A11Y-01', 'A11Y-02', 'A11Y-04', 'A11Y-05', 'A11Y-16', 'A11Y-2
   'STATE-04', 'MOTION-03', 'MOTION-04', 'COLOR-02', 'DEPTH-01', 'LAYOUT-04', 'DRIFT-01', 'THEME-01', 'THEME-02', 'COLOR-11',
   'COLOR-12', 'ICON-01', 'CONTENT-01', 'COPY-01', 'META-01'];
 const BROWSER = ['NAV-01', 'LAYOUT-10', 'LAYOUT-11', 'MOTION-07'];
+const DESIGN = ['RADIUS-01', 'ACTION-01', 'DEPTH-02', 'NAV-02', 'LAYOUT-12', 'TYPE-01'];
 const SEO = ['SEO-01', 'SEO-02', 'SEO-04', 'SEO-05', 'SEO-06', 'SEO-09', 'SEO-18'];
 
 test('catalog ids cover the 25 rules of spec 5.4, THEME-03, the 4 browser checks and the 7 SEO ids', () => {
   const ids = catalog.rules.map((r) => r.id);
-  assert.deepEqual([...ids].sort(), [...SPEC_5_4, 'THEME-03', ...BROWSER, ...SEO].sort());
-  assert.equal(catalog.catalogVersion, '0.3.0');
+  assert.deepEqual([...ids].sort(), [...SPEC_5_4, 'THEME-03', ...BROWSER, ...DESIGN, ...SEO].sort());
+  assert.equal(catalog.catalogVersion, '0.4.0');
 });
 
 test('the real catalog has no problems', () => {
@@ -23,8 +24,8 @@ test('checkers: 25 + 7 SEO ui-check, THEME-03 design-md, browser rules browser; 
   const by = (c) => catalog.rules.filter((r) => r.checker === c).map((r) => r.id).sort();
   assert.deepEqual(by('ui-check'), [...SPEC_5_4, ...SEO].sort());
   assert.deepEqual(by('design-md'), ['THEME-03']);
-  assert.deepEqual(by('browser'), [...BROWSER].sort());
-  for (const id of BROWSER) assert.equal(catalog.rules.find((r) => r.id === id).class, 'browser', id);
+  assert.deepEqual(by('browser'), [...BROWSER, ...DESIGN].sort());
+  for (const id of [...BROWSER, ...DESIGN]) assert.equal(catalog.rules.find((r) => r.id === id).class, 'browser', id);
   assert.deepEqual(catalog.rules.find((r) => r.id === 'COLOR-12').related, ['COLOR-03']);
 });
 

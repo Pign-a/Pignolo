@@ -61,7 +61,7 @@ Si tenías instalados los plugins anteriores `pignolo-ui` o `pignolo-panel`, des
 | `/pignolo:session` | Cierra la sesión: un registro por día en `docs/sessions/` con lo hecho, lo decidido y lo abierto, y el contexto de `CLAUDE.md` al día. |
 | `/pignolo:ui` | Define la identidad visual y diseña cada pantalla con opciones en HTML local navegable, en `design/`; vos elegís. |
 | `/pignolo:check-agent-design` | Al tomar o cambiar una decisión de arquitectura o de comportamiento de infraestructura de agentes (modelo, prompt, dónde se valida algo, qué datos viajan, red, autenticación), un agente busca en la web qué dice la práctica documentada, tan a fondo en contra como a favor, y la skill reabre lo central y deja un registro de hallazgos. Con decisiones grandes y alternativas reales lanza un agente por alternativa; con datos sensibles, una segunda opinión ciega; con código que atacar, un red team. Propone, no decide. Se llama sola según el contexto. |
-| `/pignolo:ui-audit` | Audita una pantalla con mediciones en el navegador, un catálogo de reglas y un auditor independiente; cada hallazgo cita su evidencia. Solo si se pide. |
+| `/pignolo:ui-audit` | Audita una o varias pantallas con mediciones en el navegador (en paralelo, un Chrome sin ventana por pantalla), un catálogo de reglas y un auditor independiente por pantalla; cada hallazgo cita su evidencia. Solo si se pide. |
 
 ## Qué genera en tu proyecto
 
@@ -73,6 +73,8 @@ Si tenías instalados los plugins anteriores `pignolo-ui` o `pignolo-panel`, des
 ## Tests
 
     npm test
+
+Si un agente dice que no puede auditar varias pantallas a la vez porque "Chrome está ocupado", la causa y cómo investigarla están en `plugins/pignolo/skills/ui-audit/references/parallel-browsers.md`.
 
 Los tests de navegador de `ui-audit` necesitan `PIGNOLO_UI_BROWSER` apuntando a Chrome en las máquinas donde Edge cierra el pipe de CDP.
 
