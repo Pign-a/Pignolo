@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 — 2026-12-01
+
+- **Radios concéntricos en `ui`.** Regla siempre activa: un elemento redondeado dentro de otro lleva `radio interior = radio exterior - (padding + borde)`, con piso de 2px; si la distancia llega al doble del radio exterior, el interior usa su propio token, y entre la mitad y el doble no baja de la mitad del radio exterior (criterio tomado de `ak-frame` de `@ariakit/tailwind`). Se escribe con `calc()` sobre los tokens. Detalle en `skills/ui/references/concentric-radius.md`; ítem nuevo en `kit/CHECKLIST.md`. Los componentes del kit **no se revisaron** todavía contra la regla, y `ui-audit` la trata como hallazgo de criterio, sin medida automática.
+
 ## 1.2.0 — 2026-11-17
 
 Una skill nueva, `check-agent-design`, y una pasada extra opcional en `ui`.

@@ -36,3 +36,4 @@ Each of these animates a layout property, a filter or an SVG attribute on purpos
 | bars | `height` of a bar when its data changes after the reveal | the bar must keep its proportion to the others |
 
 Anything else that is not transform or opacity needs a row here with its reason, or a different design.
+- [ ] Concentric corners: each nested rounded element has radius = parent radius - (parent padding + border), floor 2px (`../references/concentric-radius.md`).
